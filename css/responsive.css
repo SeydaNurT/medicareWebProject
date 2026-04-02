@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════════════
+   Responsive — breakpoints: 1024 / 900 / 768 / 640 / 480
+   (Medicare-style: comfortable columns → stacked → touch-friendly)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Large tablet / small desktop ─── */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+  }
+
+  .footer-col--brand {
+    grid-column: 1 / -1;
+    padding-right: 0;
+    max-width: 28rem;
+  }
+
+  .services__grid,
+  .doctors__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ─── Tablet portrait ─── */
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: var(--gap-stack);
+  }
+
+  .hero__lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__media {
+    justify-self: center;
+    max-width: min(28rem, 100%);
+    order: 1;
+  }
+
+  .hero__content {
+    order: 0;
+    max-width: 36rem;
+  }
+
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .about__figure {
+    max-width: min(36rem, 100%);
+    margin-inline: auto;
+  }
+
+  .about__content {
+    text-align: center;
+  }
+
+  .about__text,
+  .about__bullets {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about__bullets {
+    text-align: left;
+    max-width: 28rem;
+  }
+
+  .about__link {
+    justify-content: center;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+}
+
+/* ─── Mobile navigation + compact sections ─── */
+@media (max-width: 767px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-md) var(--space-page) var(--space-xl);
+    background: var(--color-bg-elevated);
+    border-top: 1px solid var(--color-border);
+    box-shadow: -8px 0 32px rgba(26, 35, 50, 0.12);
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.28s ease, opacity 0.2s ease, visibility 0.2s;
+    overflow-y: auto;
+    pointer-events: none;
+    max-width: min(22rem, 100%);
+    margin-left: auto;
+  }
+
+  .site-nav.is-open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .site-nav__link {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-accent);
+    font-size: 1.05rem;
+  }
+
+  .site-nav__list li:last-child .site-nav__link {
+    border-bottom: none;
+  }
+
+  .site-nav__cta {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem 1.25rem;
+  }
+
+  html.nav-open,
+  html.nav-open body {
+    overflow: hidden;
+  }
+
+  .site-header.nav-open .nav-toggle__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .site-header.nav-open .nav-toggle__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-header.nav-open .nav-toggle__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-col--brand {
+    grid-column: auto;
+  }
+
+  .hero::before,
+  .hero::after {
+    opacity: 0.55;
+  }
+
+  .hero__inner {
+    padding-top: calc(var(--header-h) + 1.75rem);
+    padding-bottom: clamp(2.75rem, 8vw, 3.5rem);
+  }
+
+  .hero__title {
+    font-size: clamp(1.85rem, 6.5vw + 0.5rem, 2.5rem);
+  }
+
+  .btn--hero {
+    width: 100%;
+    max-width: 20rem;
+  }
+
+  .about {
+    padding: clamp(2.75rem, 8vw, 3.75rem) 0;
+  }
+
+  .about__text,
+  .about__bullets {
+    max-width: none;
+  }
+
+  .testimonials__slider {
+    gap: 0.35rem;
+  }
+
+  .testimonials__nav {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.35rem;
+  }
+}
+
+/* ─── Narrow phones ─── */
+@media (max-width: 640px) {
+  .services__grid,
+  .doctors__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctors__grid {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .appointment-form__fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --space-page: 0.875rem;
+  }
+
+  .hero__inner {
+    padding-left: var(--space-page);
+    padding-right: var(--space-page);
+  }
+
+  .testimonials__inner,
+  .services__inner,
+  .doctors__inner,
+  .about__inner {
+    padding-inline: var(--space-page);
+  }
+}
